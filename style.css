@@ -37,7 +37,6 @@ html[data-theme="light"] {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
-  overflow-x: hidden;
 }
 
 body {
@@ -65,7 +64,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   filter: blur(125px);
   pointer-events: none;
   opacity: .15;
-  max-width: 100%;
 }
 
 .ambient-blue { top: 80px; right: -100px; background: var(--blue); }
@@ -226,7 +224,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   top: -100px;
   left: 50%;
   transform: translateX(-50%);
-  width: 100%;
+  width: 100vw;
   height: calc(100% + 100px);
   background-image: url('./image/hero-bg.jpg');
   background-size: cover;
@@ -243,7 +241,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   top: -100px;
   left: 50%;
   transform: translateX(-50%);
-  width: 100%;
+  width: 100vw;
   height: calc(100% + 100px);
   background: linear-gradient(90deg, rgba(8,10,16,0.95) 0%, rgba(8,10,16,0.3) 100%);
   z-index: -1;
@@ -542,7 +540,7 @@ input.is-invalid, select.is-invalid, textarea.is-invalid { border-color: var(--d
     min-height: auto;
   }
   
-  .brand-logo, .logo img { width: 46px; height: 46px; object-fit: contain; border-radius: 8px; }
+  .brand-logo, .logo img { width: 96px; max-height: 58px; }
   .brand-name { font-size: 18px; }
   .brand-tagline { font-size: 11px !important; }
   
