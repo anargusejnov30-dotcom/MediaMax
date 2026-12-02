@@ -713,6 +713,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".lead-form, .repair-form").forEach((form) => {
     let lastSavedKey = "";
+    const formId = form.id || "default-form";
+    const STORAGE_KEY = `mediaMax_form_draft_${formId}`;
+
+    function restoreFormData() {
+      try {
+        const saved = sessionStorage.getItem(STORAGE_KEY);
+        if (!saved) return;
+        const data = JSON.parse(saved);
+        if (!data) return;
+
+        Object.keys(data).forEach((name) => {
+          const field = form.elements[name];
+          if (!field) return;
+          if (field.type === "checkbox") {
+            field.checked = Boolean(data[name]);
+          } else {
+            field.value = data[name];
+          }
+        });
+      } catch (e) {
+        console.warn("Не удалось восстановить черновик формы", e);
+      }
+    }
+
+    function saveFormDraft() {
+      try {
+        const data = {};
+        [...form.elements].forEach((field) => {
+          if (!field.name) return;
+          if (field.type === "checkbox") {
+            data[field.name] = field.checked;
+          } else if (field.type !== "submit" && field.type !== "button") {
+            data[field.name] = field.value;
+          }
+        });
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        // sessionStorage может быть недоступен (приватный режим)
+      }
+    }
+
+    restoreFormData();
+
+    form.addEventListener("input", saveFormDraft);
+    form.addEventListener("change", saveFormDraft);
 
     function leadEntry(formData) {
       return {
@@ -798,6 +843,7 @@ document.addEventListener("DOMContentLoaded", () => {
             node.hidden = true;
           });
           lastSavedKey = "";
+          sessionStorage.removeItem(STORAGE_KEY);
         } else {
           openMailDraft();
           storeLead(entry);
